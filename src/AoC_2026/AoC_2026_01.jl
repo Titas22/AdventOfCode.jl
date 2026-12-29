@@ -13,47 +13,34 @@ module AoC_2026_01
 
         return inputs;
     end
-    function solve_common(inputs)
 
-        return inputs
+    function solve_common(inputs)::Vector{Pair{Int64, Int64}}
+        counts = countmap(inputs)
+        counts_sorted = collect(counts)
+        sort!(counts_sorted, by = x -> x[2], rev = true)
+        return counts_sorted
     end
 
-    function solve_part_1(inputs)
-
-        return nothing
-    end
-
-    function solve_part_2(inputs)
-
-        return nothing
-    end
+    solve_part_1(counts_sorted::Vector{Pair{Int64, Int64}}) = prod((x->x[1]).(counts_sorted[1:3]))
+    solve_part_2(counts_sorted::Vector{Pair{Int64, Int64}}) = prod((x->x[1]).(counts_sorted[end-2:end]))
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}
         lines  = @getinputs(btest, "", use_input_cache)
         # lines2      = @getinputs(btest, "_2") # Use if 2nd problem test case inputs are different
         inputs      = parse_inputs(lines)
-
-        solution    = solve_common(inputs)
-        part1       = solve_part_1(solution)
-        part2       = solve_part_2(solution)
+        counts_sorted    = solve_common(inputs)
+        
+        part1       = solve_part_1(counts_sorted)
+        part2       = solve_part_2(counts_sorted)
 
         return (part1, part2);
     end
 
-    @time (part1, part2) = solve(true) # Test
-    # @time (part1, part2) = solve()
+    # @time (part1, part2) = solve(true) # Test
+    @time (part1, part2) = solve()
     println("\nPart 1 answer: $(part1)")
     println("\nPart 2 answer: $(part2)\n")
 end
-lines = @getinputs(false)
-inputs = AoC_2026_01.parse_inputs(lines)
-counts = countmap(inputs)
-top_3 = [k for (k, v) in sort(collect(counts), by = x -> x[2], rev = true)[1:min(3, end)]]
-bottom_3 = [k for (k, v) in sort(collect(counts), by = x -> x[2], rev = false)[1:min(3, end)]]
 
-println(prod(top_3))
-println(prod(bottom_3))
-
-
-183804900
-205555632
+# 183804900
+# 205555632

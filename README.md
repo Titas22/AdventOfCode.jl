@@ -1,6 +1,6 @@
 # AdventOfCode.jl
 
-[![Julia 1.12.2](https://img.shields.io/badge/Julia-1.12.2-9558B2?style=flat&logo=Julia&logoColor=white)](https://julialang.org/)
+[![Julia 1.14.0-rc2](https://img.shields.io/badge/Julia-1.14.0--rc2-9558B2?style=flat&logo=Julia&logoColor=white)](https://julialang.org/)
 [![Total: 119](https://img.shields.io/badge/🎄AoC-⭐119-forestgreen?labelColor=darkred)](https://adventofcode.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: Blue](https://img.shields.io/badge/code%20style-blue-4495d1.svg)](https://github.com/invenia/BlueStyle)
@@ -28,8 +28,8 @@ include("./src/AoC_2026/AoC_2026_xx.jl") # use to run & re-run the actual script
 ## Summary
 
 ![0/24](https://img.shields.io/badge/🎄2026-⭐0/24-royalblue?labelColor=darkred)
-![Runtime: 0ms](https://img.shields.io/badge/Total%20Run%20Time-6.288%20ms-purple)
-![Memory: 0MiB](https://img.shields.io/badge/Total%20Memory-1.103%20MiB-blue)
+![Runtime: 0ms](https://img.shields.io/badge/Total%20Run%20Time-0.000%20ms-purple)
+![Memory: 0MiB](https://img.shields.io/badge/Total%20Memory-0.000%20MiB-blue)
 
 | Day | Problem | Total Time | Time (algo) | Total Memory | Memory (algo) | Source |
 | ----: | :----------------: | :-----: | :------------: | :-----: | :------------: | :------: |

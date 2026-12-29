@@ -33,18 +33,18 @@ include("./src/AoC_2026/AoC_2026_xx.jl") # use to run & re-run the actual script
 
 | Day | Problem | Total Time | Time (algo) | Total Memory | Memory (algo) | Source |
 | ----: | :----------------: | :-----: | :------------: | :-----: | :------------: | :------: |
-| 01 | [](https://adventofcode.com/2026/day/1) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 02 | [](https://adventofcode.com/2026/day/2) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 03 | [](https://adventofcode.com/2026/day/3) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 04 | [](https://adventofcode.com/2026/day/4) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 05 | [](https://adventofcode.com/2026/day/5) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 06 | [](https://adventofcode.com/2026/day/6) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 07 | [](https://adventofcode.com/2026/day/7) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 08 | [](https://adventofcode.com/2026/day/8) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 09 | [](https://adventofcode.com/2026/day/9) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 10 | [](https://adventofcode.com/2026/day/10) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 11 | [](https://adventofcode.com/2026/day/11) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
-| 12 | [](https://adventofcode.com/2026/day/12) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 05 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 06 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 07 | [Lava Flows](https://adventofcode.com/2026/day/7) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 08 | [Word Pass](https://adventofcode.com/2026/day/8) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 09 | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 10 | [Icy Expanse](https://adventofcode.com/2026/day/10) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 11 | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 12 | [Unfathomable Workshop](https://adventofcode.com/2026/day/12) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
 
 > \* Algo time/memory shows the results of solution without the time taken to read the inputs from file.
 > Parsing of the inputs is still included (from the `Vector{String}` format)

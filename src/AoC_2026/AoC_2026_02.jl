@@ -32,9 +32,8 @@ module AoC_2026_02
 
     parse_inputs(lines::Vector{String})::Vector{Char} = collect(lines[1])
 
-    function solve_part_1(program::Vector{Char}, distances::Matrix{Int64})
+    function solve_part_1(program::Vector{Char}, distances::Matrix{Int64}, from::Char = 'r')
         total_dist = 0
-        from = 'r'
         for to in program
             dist = getdist(distances, from, to)
             total_dist += dist
@@ -43,15 +42,38 @@ module AoC_2026_02
         return total_dist
     end
 
-    function solve_part_2(program::Vector{Char}, distances::Matrix{Int64})
+    function solve_part_2(program::Vector{Char}, distances::Matrix{Int64}, from::Char = 'r')
+        total_dist = 0
+        counts = countmap(program)
 
-        return nothing
+        while true
+            # Travel through all same waypoints
+            total_dist += counts[from] * NUM_WAYPOINTS
+            delete!(counts, from)
+
+            isempty(counts) && break
+
+            # Find the next waypoint furthest from current
+            dist = 0;
+            to = from
+            for (ch, ~) in counts
+                d = getdist(distances, from, ch)
+                d > dist || continue
+                to = ch
+                dist = d
+            end
+            from = to
+            total_dist += dist
+            counts[from] -= 1
+        end
+
+        return total_dist
     end
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}
         lines  = @getinputs(btest, "", use_input_cache)
-        # lines2      = @getinputs(btest, "_2") # Use if 2nd problem test case inputs are different
-        program      = parse_inputs(lines)
+
+        program     = parse_inputs(lines)
         distances   = map_distances()
 
         part1       = solve_part_1(program, distances)
@@ -60,15 +82,11 @@ module AoC_2026_02
         return (part1, part2);
     end
 
-    @time (part1, part2) = solve(true) # Test
-    # @time (part1, part2) = solve()
+    # @time (part1, part2) = solve(true) # Test
+    @time (part1, part2) = solve()
     println("\nPart 1 answer: $(part1)")
     println("\nPart 2 answer: $(part2)\n")
 end
-lines = @getinputs(false)
 
 # 3492
-
-inputs = AoC_2026_02.parse_inputs(lines)
-
-counts = countmap(inputs)
+# 5749

@@ -1,7 +1,7 @@
 # AdventOfCode.jl
 
 [![Julia 1.14.0-rc2](https://img.shields.io/badge/Julia-1.14.0--rc2-9558B2?style=flat&logo=Julia&logoColor=white)](https://julialang.org/)
-[![Total: 121](https://img.shields.io/badge/🎄AoC-⭐121-forestgreen?labelColor=darkred)](https://adventofcode.com/)
+[![Total: 123](https://img.shields.io/badge/🎄AoC-⭐123-forestgreen?labelColor=darkred)](https://adventofcode.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: Blue](https://img.shields.io/badge/code%20style-blue-4495d1.svg)](https://github.com/invenia/BlueStyle)
 [![ColPrac: Contributor's Guide on Collaborative Practices for Community Packages](https://img.shields.io/badge/ColPrac-Contributor's%20Guide-blueviolet)](https://github.com/SciML/ColPrac)
@@ -27,14 +27,14 @@ include("./src/AoC_2026/AoC_2026_xx.jl") # use to run & re-run the actual script
 
 ## Summary
 
-![2/24](https://img.shields.io/badge/🎄2026-⭐2/24-royalblue?labelColor=darkred)
-![Runtime: 0.369ms](https://img.shields.io/badge/Total%20Run%20Time-0.000%20ms-purple)
-![Memory: 0.15MiB](https://img.shields.io/badge/Total%20Memory-0.200%20MiB-blue)
+![4/24](https://img.shields.io/badge/🎄2026-⭐4/24-royalblue?labelColor=darkred)
+![Runtime: 0.536ms](https://img.shields.io/badge/Total%20Run%20Time-0.536%20ms-purple)
+![Memory: 0.210MiB](https://img.shields.io/badge/Total%20Memory-0.210%20MiB-blue)
 
 | Day | Problem | Total Time | Time (algo) | Total Memory | Memory (algo) | Source |
 | ----: | :----------------: | :-----: | :------------: | :-----: | :------------: | :------: |
 | 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | 369.1 μs | 79.400 μs | 199.75 KiB | 97.08 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_01.jl) | |
-| 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
+| 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | 167.000 μs | 15.500 μs | 15.78 KiB | 14.06 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_01.jl) |
 | 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
 | 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
 | 05 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |

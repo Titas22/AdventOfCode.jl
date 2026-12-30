@@ -26,13 +26,15 @@ module AoC_2026_04
 
             for idx in eachindex(letters)
                 # Skip `?`
+                @inbounds current = letters[idx]
                 letters[idx] == ANY && continue
 
                 # Index of each letters mod N must be unique for that letter
                 k = mod(idx, n) + 1
-                if d[k] == ANY
-                    d[k] = letters[idx]
-                elseif d[k] != letters[idx]
+                @inbounds existing = d[k]
+                if existing == ANY
+                    @inbounds d[k] = current
+                elseif existing != current
                     clashes = true
                     break;
                 end

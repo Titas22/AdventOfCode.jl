@@ -17,12 +17,11 @@ module AoC_2026_04
         letters = stripends(pattern, ANY)
         isempty(letters) && return 1 # Line has only `?`, any same letter barcode is valid
 
-        d = Dict{Int64, UInt8}()
-        sizehint!(d, length(letters))
+        d = zeros(UInt8, length(letters))
 
         # Loop through various lengths of patterns
         for n in 1 : length(letters)-1
-            empty!(d)
+            fill!(d, ANY)
             clashes = false
 
             for idx in eachindex(letters)
@@ -30,8 +29,8 @@ module AoC_2026_04
                 letters[idx] == ANY && continue
 
                 # Index of each letters mod N must be unique for that letter
-                k = mod(idx, n)
-                if !haskey(d, k)
+                k = mod(idx, n) + 1
+                if d[k] == ANY
                     d[k] = letters[idx]
                 elseif d[k] != letters[idx]
                     clashes = true

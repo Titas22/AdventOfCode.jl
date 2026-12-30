@@ -24,15 +24,17 @@ module AoC_2026_04
             fill!(d, ANY)
             clashes = false
 
-            for idx in eachindex(letters)
+            @inbounds for idx in eachindex(letters)
                 # Skip `?`
-                letters[idx] == ANY && continue
+                @inbounds current = letters[idx]
+                current == ANY && continue
 
                 # Index of each letters mod N must be unique for that letter
-                k = mod(idx, n) + 1
-                if d[k] == ANY
-                    d[k] = letters[idx]
-                elseif d[k] != letters[idx]
+                k = rem(idx, n) + 1
+                existing = d[k]
+                if existing == ANY
+                    d[k] = current
+                elseif existing != current
                     clashes = true
                     break;
                 end

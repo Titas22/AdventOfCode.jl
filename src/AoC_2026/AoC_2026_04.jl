@@ -21,13 +21,13 @@ module AoC_2026_04
         d = zeros(UInt8, nLetters-1)
 
         # Loop through various lengths of patterns
-        for n in 1 : nLetters-1
+        @inbounds for n in 1 : nLetters-1
             fill!(d, ANY)
             clashes = false
 
-            @inbounds for idx in eachindex(letters)
+            for idx in eachindex(letters)
                 # Skip `?`
-                @inbounds current = letters[idx]
+                current = letters[idx]
                 current == ANY && continue
 
                 # Index of each letters mod N must be unique for that letter

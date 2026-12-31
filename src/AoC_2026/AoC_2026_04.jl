@@ -18,27 +18,29 @@ module AoC_2026_04
         nLetters = length(letters)
         nLetters == 0 && return 1 # Line has only `?`, any same letter barcode is valid
 
-        d = zeros(UInt8, nLetters-1)
-
         # Loop through various lengths of patterns
         @inbounds for n in 1 : nLetters-1
-            fill!(d, ANY)
             clashes = false
 
-            for idx in eachindex(letters)
-                # Skip `?`
-                current = letters[idx]
-                current == ANY && continue
+            # Letters sharing the same index mod N must not clash
+            for startidx in 1 : min(n, nLetters-n)
+                letter = letters[startidx]
 
-                # Index of each letters mod N must be unique for that letter
-                k = rem(idx, n) + 1
-                existing = d[k]
-                if existing == ANY
-                    d[k] = current
-                elseif existing != current
-                    clashes = true
-                    break;
+                for idx in startidx+n : n : nLetters
+                    current = letters[idx]
+
+                    # Skip `?`
+                    current == ANY && continue
+
+                    if letter == ANY
+                        letter = current
+                    elseif letter != current
+                        clashes = true
+                        break;
+                    end
                 end
+
+                clashes && break
             end
 
             clashes && continue

@@ -15,12 +15,13 @@ module AoC_2026_04
 
     function shortest_barcode(pattern::String)::Int64
         letters = stripends(pattern, ANY)
-        isempty(letters) && return 1 # Line has only `?`, any same letter barcode is valid
+        nLetters = length(letters)
+        nLetters == 0 && return 1 # Line has only `?`, any same letter barcode is valid
 
-        d = zeros(UInt8, length(letters))
+        d = zeros(UInt8, nLetters-1)
 
         # Loop through various lengths of patterns
-        for n in 1 : length(letters)-1
+        for n in 1 : nLetters-1
             fill!(d, ANY)
             clashes = false
 
@@ -44,7 +45,7 @@ module AoC_2026_04
             return n
         end
 
-        return length(letters)
+        return nLetters
     end
 
     function solve_part_1(inputs)

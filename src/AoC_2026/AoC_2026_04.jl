@@ -4,17 +4,8 @@ module AoC_2026_04
 
     const ANY = codeunits("?")[1] # `?` = 0x3f
 
-    function stripends(str::String, pat::UInt8 = ANY)
-        letters = codeunits(str)
-        firstidx = findfirst(!=(pat), letters)
-        isnothing(firstidx) && return empty(letters)
-
-        lastidx = findlast(!=(pat), letters)
-        return @view letters[firstidx:lastidx]
-    end
-
     function shortest_barcode(pattern::String)::Int64
-        letters = stripends(pattern, ANY)
+        letters = codeunits(pattern)
         nLetters = length(letters)
         nLetters == 0 && return 1 # Line has only `?`, any same letter barcode is valid
 

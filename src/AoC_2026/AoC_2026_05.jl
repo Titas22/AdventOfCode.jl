@@ -3,23 +3,25 @@ module AoC_2026_05
     const AoC = AdventOfCode
     const LINE_TYPE = String # String or ByteLine
 
-    abstract type Button end
+    abstract type AbstractButton end
 
-    struct Multiply <: Button
+    struct Multiply <: AbstractButton
         by::Int64
     end
-    struct Divide <: Button
+    struct Divide <: AbstractButton
         by::Int64
     end
-    struct Append <: Button
+    struct Append <: AbstractButton
         with::Int64
     end
-    struct Replace <: Button
+    struct Replace <: AbstractButton
         from::Int64
         to::Int64
     end
-    struct Backspace <: Button end
-    struct Octal <: Button end
+    struct Backspace <: AbstractButton end
+    struct Octal <: AbstractButton end
+
+    const Button = Union{Multiply, Divide, Append, Replace, Backspace, Octal}
 
     press(btn::Multiply, input::Int64)::Int64 = input * btn.by
     press(btn::Divide, input::Int64)::Int64 = input ÷ btn.by

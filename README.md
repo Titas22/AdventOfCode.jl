@@ -28,16 +28,16 @@ include("./src/AoC_2026/AoC_2026_xx.jl") # use to run & re-run the actual script
 ## Summary
 
 ![10/24](https://img.shields.io/badge/🎄2026-⭐10/24-royalblue?labelColor=darkred)
-![Runtime: 13.466ms](https://img.shields.io/badge/Total%20Run%20Time-13.466%20ms-purple)
-![Memory: 3.090MiB](https://img.shields.io/badge/Total%20Memory-3.090%20MiB-blue)
+![Runtime: 3.043ms](https://img.shields.io/badge/Total%20Run%20Time-3.043%20ms-purple)
+![Memory: 0.873MiB](https://img.shields.io/badge/Total%20Memory-0.873%20MiB-blue)
 
 | Day | Problem | Total Time | Time (algo) | Total Memory | Memory (algo) | Source |
 | ----: | :----------------: | :-----: | :------------: | :-----: | :------------: | :------: |
 | 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | 151.750 μs | 52.500 μs | 168.58 KiB | 158.35 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_01.jl) |
 | 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | 97.800 μs | 15.900 μs | 16.58 KiB | 14.08 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_02.jl) |
 | 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | 1.091 ms | 1.020 ms | 118.38 KiB | 98.04 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_03.jl) |
-| 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | 461.200 μs | 330.600 μs | 239.66 kiB | 211.69 kiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_04.jl) |
-| 05 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | 11.640 ms | 11.488 ms | 2.56 MiB | 2.56 MiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_05.jl) |
+| 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | 461.200 μs | 330.600 μs | 239.66 KiB | 211.69 kiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_04.jl) |
+| 05 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | 1.241 ms | 1.181 ms | 361.56  KiB | 350.88 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_05.jl) |
 | 06 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
 | 07 | [Lava Flows](https://adventofcode.com/2026/day/7) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
 | 08 | [Word Pass](https://adventofcode.com/2026/day/8) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |

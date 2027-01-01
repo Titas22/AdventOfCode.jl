@@ -4,8 +4,9 @@ module AoC_2026_04
 
     const ANY = codeunits("?")[1] # `?` = 0x3f
 
-    function shortest_barcode(pattern::String)::Int64
-        letters = codeunits(pattern)
+    parse_inputs(lines::Vector{String}) = codeunits.(lines)
+
+    function shortest_barcode(letters::AbstractVector{UInt8})::Int64
         nLetters = length(letters)
         nLetters == 0 && return 1 # Line has only `?`, any same letter barcode is valid
 
@@ -41,7 +42,7 @@ module AoC_2026_04
         return nLetters
     end
 
-    function solve_part_1(inputs)
+    function solve_part_1(inputs::Vector{<:AbstractVector{UInt8}})
         total = 0
         for line in inputs
             total += shortest_barcode(line)
@@ -49,13 +50,17 @@ module AoC_2026_04
         return total
     end
 
-    solve_part_2(inputs) = shortest_barcode(join(inputs))
+    function solve_part_2(inputs::Vector{<:AbstractVector{UInt8}})
+        merged_input = reduce(vcat, inputs)
+        return shortest_barcode(merged_input)
+    end
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}
         lines  = @getinputs(btest, "", use_input_cache)
+        bytes = parse_inputs(lines)
 
-        part1       = solve_part_1(lines)
-        part2       = solve_part_2(lines)
+        part1       = solve_part_1(bytes)
+        part2       = solve_part_2(bytes)
 
         return (part1, part2);
     end

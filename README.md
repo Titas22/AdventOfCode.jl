@@ -47,7 +47,7 @@ include("./src/AoC_2026/AoC_2026_xx.jl") # use to run & re-run the actual script
 | 12 | [Unfathomable Workshop](https://adventofcode.com/2026/day/12) | - s | - s | - KiB | - KiB | [:x:](https://github.com/Titas22/AdventOfCode.jl/AdventOfCode.jl) |
 
 > \* Algo time/memory shows the results of solution without the time taken to read the inputs from file.
-> Parsing of the inputs is still included (from the `Vector{String}` format)
+> Parsing of the inputs is still included (from the `Vector{String}` or `Vector{ByteLine}` format)
 
 ---
 

@@ -33,7 +33,7 @@ include("./src/AoC_2026/AoC_2026_xx.jl") # use to run & re-run the actual script
 
 | Day | Problem | Total Time | Time (algo) | Total Memory | Memory (algo) | Source |
 | ----: | :----------------: | :-----: | :------------: | :-----: | :------------: | :------: |
-| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | 369.1 μs | 79.400 μs | 199.75 KiB | 97.08 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_01.jl) |
+| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | 369.100 μs | 79.400 μs | 199.75 KiB | 97.08 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_01.jl) |
 | 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | 167.000 μs | 15.500 μs | 15.78 KiB | 14.06 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_02.jl) |
 | 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | 5.566 ms | 5.509 ms | 53.62 KiB | 25.10 KiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_03.jl) |
 | 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | 3.133 ms | 2.691 ms | 604.67 kiB | 387.23 kiB | [:white_check_mark:](https://github.com/Titas22/AdventOfCode.jl/blob/main/src/AoC_2026/AoC_2026_04.jl) |

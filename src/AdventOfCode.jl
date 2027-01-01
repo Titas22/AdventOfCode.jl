@@ -67,6 +67,15 @@ module AdventOfCode
         return floor(Int, log10(b)) + 1; # Backup
     end
 
+    @export function parse_uint_unsafe(line::AbstractVector{UInt8})::Int64
+        value = Int64(0)
+
+        for byte in line
+            value = 10 * value + Int64(byte - 0x30)
+        end
+        return value
+    end
+
     @export @inline function parse_int_ascii(s::AbstractString)::Int
         cu = codeunits(s)  # UInt8 view, avoids Unicode indexing
         num_chars = length(cu)

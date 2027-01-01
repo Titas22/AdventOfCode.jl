@@ -2,6 +2,7 @@ module AoC_2026_02
     using AdventOfCode
     using StatsBase
     const AoC = AdventOfCode
+    const LINE_TYPE = String # String or ByteLine
 
     @inline charidx(c::Char) = Int(c) - Int('a') + 1
 
@@ -30,7 +31,7 @@ module AoC_2026_02
         @inbounds return distances[charidx(from), charidx(to)]
     end
 
-    parse_inputs(lines::Vector{String})::Vector{Char} = collect(lines[1])
+    parse_inputs(lines::Vector{LINE_TYPE})::Vector{Char} = collect(lines[1])
 
     function solve_part_1(program::Vector{Char}, distances::Matrix{Int64}, from::Char = 'r')
         total_dist = 0
@@ -71,7 +72,7 @@ module AoC_2026_02
     end
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}
-        lines  = @getinputs(btest, "", use_input_cache)
+        lines  = @getinputs(btest, "", use_input_cache, LINE_TYPE)
 
         program     = parse_inputs(lines)
         distances   = map_distances()

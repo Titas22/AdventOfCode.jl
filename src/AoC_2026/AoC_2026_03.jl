@@ -1,8 +1,9 @@
 module AoC_2026_03
     using AdventOfCode
     const AoC = AdventOfCode
+    const LINE_TYPE = String # String or ByteLine
 
-    function parse_inputs(lines::Vector{String})
+    function parse_inputs(lines::Vector{LINE_TYPE})
         rows = length(lines)
         cols = length(first(lines))
         btree = fill(false, rows, cols)
@@ -58,8 +59,8 @@ module AoC_2026_03
     end
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}
-        lines  = @getinputs(btest, "", use_input_cache)
-        # lines  = @getinputs(btest, "_2") # Use if 2nd problem test case inputs are different
+        lines  = @getinputs(btest, "", use_input_cache, LINE_TYPE)
+        # lines  = @getinputs(btest, "_2", use_input_cache, LINE_TYPE) # Use if 2nd problem test case inputs are different
         btrees = parse_inputs(lines)
 
         part1       = solve_part_1(btrees)

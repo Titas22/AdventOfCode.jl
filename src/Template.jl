@@ -39,4 +39,4 @@ module AoC_2026_xx
     println("\nPart 1 answer: $(part1)")
     println("\nPart 2 answer: $(part2)\n")
 end
-# lines = @getinputs(true)
+# lines = @getinputs(true, "", true, String)

@@ -48,7 +48,7 @@ end
         end
     end
 
-    isfile(filepath) || _download_inputs(day, year, btest);
+    # isfile(filepath) || _download_inputs(day, year, btest);
 
     lines = faster_readlines(filepath, output_type)
     if use_cache

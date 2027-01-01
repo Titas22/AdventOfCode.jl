@@ -1,14 +1,14 @@
 module AoC_2026_03
     using AdventOfCode
     const AoC = AdventOfCode
-    const LINE_TYPE = String # String or ByteLine
+    const LINE_TYPE = ByteLine # String or ByteLine
 
     function parse_inputs(lines::Vector{LINE_TYPE})
         rows = length(lines)
         cols = length(first(lines))
         btree = fill(false, rows, cols)
         @inbounds for ii in eachindex(lines)
-            line = codeunits(lines[ii])
+            line = lines[ii]
             for jj in eachindex(line)
                 @inbounds btree[ii, jj] = line[jj] == 0x23 # '#'
             end

@@ -42,7 +42,7 @@ module AoC_2026_03
         (rows, cols) = size(btrees)
         squares = 0
 
-        for row in 1:rows-1, col in 1:cols-1
+        @inbounds for row in 1:rows-1, col in 1:cols-1
             btrees[row, col] || continue
             for dx in 1 : rows-row, dy in 1 : min(cols-col, row-1)
                 col+dy+dx > cols && continue

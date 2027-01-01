@@ -1,10 +1,9 @@
 module AoC_2026_04
     using AdventOfCode
     const AoC = AdventOfCode
+    const LINE_TYPE = ByteLine # String or ByteLine
 
     const ANY = codeunits("?")[1] # `?` = 0x3f
-
-    parse_inputs(lines::Vector{String}) = codeunits.(lines)
 
     function shortest_barcode(letters::AbstractVector{UInt8})::Int64
         nLetters = length(letters)
@@ -56,11 +55,10 @@ module AoC_2026_04
     end
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}
-        lines  = @getinputs(btest, "", use_input_cache)
-        bytes = parse_inputs(lines)
+        lines  = @getinputs(btest, "", use_input_cache, LINE_TYPE)
 
-        part1       = solve_part_1(bytes)
-        part2       = solve_part_2(bytes)
+        part1       = solve_part_1(lines)
+        part2       = solve_part_2(lines)
 
         return (part1, part2);
     end

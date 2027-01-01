@@ -1,53 +1,47 @@
 module AoC_2026_04
     using AdventOfCode
     const AoC = AdventOfCode
+    const LINE_TYPE = ByteLine # String or ByteLine
 
     const ANY = codeunits("?")[1] # `?` = 0x3f
 
-    function stripends(str::String, pat::UInt8 = ANY)
-        letters = codeunits(str)
-        firstidx = findfirst(!=(pat), letters)
-        isnothing(firstidx) && return empty(letters)
-
-        lastidx = findlast(!=(pat), letters)
-        return @view letters[firstidx:lastidx]
-    end
-
-    function shortest_barcode(pattern::String)::Int64
-        letters = stripends(pattern, ANY)
-        isempty(letters) && return 1 # Line has only `?`, any same letter barcode is valid
-
-        d = zeros(UInt8, length(letters))
+    function shortest_barcode(letters::AbstractVector{UInt8})::Int64
+        nLetters = length(letters)
+        nLetters == 0 && return 1 # Line has only `?`, any same letter barcode is valid
 
         # Loop through various lengths of patterns
-        for n in 1 : length(letters)-1
-            fill!(d, ANY)
+        @inbounds for n in 1 : nLetters-1
             clashes = false
 
-            @inbounds for idx in eachindex(letters)
-                # Skip `?`
-                @inbounds current = letters[idx]
-                current == ANY && continue
+            # Letters sharing the same index mod N must not clash
+            for startidx in 1 : min(n, nLetters-n)
+                letter = letters[startidx]
 
-                # Index of each letters mod N must be unique for that letter
-                k = rem(idx, n) + 1
-                existing = d[k]
-                if existing == ANY
-                    d[k] = current
-                elseif existing != current
-                    clashes = true
-                    break;
+                for idx in startidx+n : n : nLetters
+                    current = letters[idx]
+
+                    # Skip `?`
+                    current == ANY && continue
+
+                    if letter == ANY
+                        letter = current
+                    elseif letter != current
+                        clashes = true
+                        break;
+                    end
                 end
+
+                clashes && break
             end
 
             clashes && continue
             return n
         end
 
-        return length(letters)
+        return nLetters
     end
 
-    function solve_part_1(inputs)
+    function solve_part_1(inputs::Vector{<:AbstractVector{UInt8}})
         total = 0
         for line in inputs
             total += shortest_barcode(line)
@@ -55,10 +49,13 @@ module AoC_2026_04
         return total
     end
 
-    solve_part_2(inputs) = shortest_barcode(join(inputs))
+    function solve_part_2(inputs::Vector{<:AbstractVector{UInt8}})
+        merged_input = reduce(vcat, inputs)
+        return shortest_barcode(merged_input)
+    end
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}
-        lines  = @getinputs(btest, "", use_input_cache)
+        lines  = @getinputs(btest, "", use_input_cache, LINE_TYPE)
 
         part1       = solve_part_1(lines)
         part2       = solve_part_2(lines)

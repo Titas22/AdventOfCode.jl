@@ -1,6 +1,7 @@
 module AoC_2026_xx
     using AdventOfCode
     const AoC = AdventOfCode
+    const LINE_TYPE = String # String or ByteLine
 
     function parse_inputs(lines::Vector{String})
 
@@ -22,8 +23,8 @@ module AoC_2026_xx
     end
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}
-        lines  = @getinputs(btest, "", use_input_cache)
-        # lines2      = @getinputs(btest, "_2") # Use if 2nd problem test case inputs are different
+        lines  = @getinputs(btest, "", use_input_cache, LINE_TYPE)
+        # lines2      = @getinputs(btest, "_2", use_input_cache, LINE_TYPE) # Use if 2nd problem test case inputs are different
         inputs      = parse_inputs(lines)
 
         solution    = solve_common(inputs)
@@ -38,4 +39,4 @@ module AoC_2026_xx
     println("\nPart 1 answer: $(part1)")
     println("\nPart 2 answer: $(part2)\n")
 end
-# lines = @getinputs(true)
+# lines = @getinputs(true, "", true, String)

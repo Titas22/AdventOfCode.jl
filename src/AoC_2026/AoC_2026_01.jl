@@ -2,13 +2,14 @@ module AoC_2026_01
     using AdventOfCode
     using StatsBase
     const AoC = AdventOfCode
+    const LINE_TYPE = ByteLine # String or ByteLine
 
-    function parse_inputs(lines::Vector{String})::Vector{Int64}
+    function parse_inputs(lines::Vector{LINE_TYPE})::Vector{Int64}
         inputs  = Int[];
         sizehint!(inputs, length(lines));
         for line in lines
-
-            push!(inputs, parse(Int64, line));
+            value = parse_uint_unsafe(line)
+            push!(inputs, value);
         end
 
         return inputs;
@@ -25,11 +26,10 @@ module AoC_2026_01
     solve_part_2(counts_sorted::Vector{Pair{Int64, Int64}}) = prod((x->x[1]).(counts_sorted[end-2:end]))
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}
-        lines  = @getinputs(btest, "", use_input_cache)
-        # lines2      = @getinputs(btest, "_2") # Use if 2nd problem test case inputs are different
+        lines  = @getinputs(btest, "", use_input_cache, LINE_TYPE)
         inputs      = parse_inputs(lines)
         counts_sorted    = solve_common(inputs)
-        
+
         part1       = solve_part_1(counts_sorted)
         part2       = solve_part_2(counts_sorted)
 

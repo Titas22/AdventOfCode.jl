@@ -114,21 +114,25 @@ module AoC_2026_05
     end
 
     function solve_part_2(buttons::Vector{Button})
-        achieved_values = Set{Int64}(0)
+        achieved_values = fill(false, 10000)
+        achieved_values[1] = true
+        total = Int64(0)
         q = [Int64(0)]
 
-        while !isempty(q)
+        @inbounds while !isempty(q)
             input = popfirst!(q)
             for button in buttons
                 output = press_guarded(button, input)
-                output in achieved_values && continue
 
-                push!(achieved_values, output)
+                achieved_values[output+1] && continue
+
+                achieved_values[output+1] = true
                 push!(q, output)
+                total += output
             end
         end
 
-        return sum(achieved_values)
+        return total
     end
 
     function solve(btest::Bool = false; use_input_cache::Bool = false)::Tuple{Any, Any}

@@ -44,14 +44,18 @@ module AoC_2026_03
 
         @inbounds for row in 1:rows-1, col in 1:cols-1
             btrees[row, col] || continue
-            for dx in 1 : rows-row, dy in 1 : min(cols-col, row-1)
-                col+dy+dx > cols && continue
-                btrees[row+dx, col+dy] || continue
-                btrees[row+dx-dy, col+dy+dx] || continue
-                btrees[row-dy, col+dx] || continue
-                squares += 1
+            max_dy = min(cols-col-1, row-1)
+            for dy in 1 : max_dy
+                max_dx = min(rows-row, cols-col-dy)
 
-                # println("Square: [$row, $col] -> [$(row+dx), $(col+dy)] -> [$(row+dx-dy), $(col+dy+dx)] -> [$(row-dy), $(col+dx)]")
+                for dx in 1 : max_dx
+                    btrees[row+dx, col+dy] || continue
+                    btrees[row+dx-dy, col+dy+dx] || continue
+                    btrees[row-dy, col+dx] || continue
+                    squares += 1
+
+                    # println("Square: [$row, $col] -> [$(row+dx), $(col+dy)] -> [$(row+dx-dy), $(col+dy+dx)] -> [$(row-dy), $(col+dx)]")
+                end
             end
         end
 
